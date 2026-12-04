@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Lotr" %></title>
+    <title><%= content_for(:title) || "Lord of the Rings" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Lotr">
@@ -28,7 +28,7 @@
        style="background-image: url('<%= asset_path('bg.png') %>')"></div>
 
   <main class="px-10 py-5">
-    <div class="flex justify-between">
+    <div class="flex justify-between mb-10">
       <h1 class="text-3xl text-white">Lord of the Rings</h1>
       <%= button_to "New Post", new_post_path, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
     </div>
