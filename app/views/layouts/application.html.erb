@@ -23,9 +23,16 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container flex">
-      <%= yield %>
-    </main>
-  </body>
+  <body class="min-h-screen">
+  <div class="fixed inset-0 -z-10 scale-110 bg-cover bg-center bg-no-repeat blur-xs"
+       style="background-image: url('<%= asset_path('bg.png') %>')"></div>
+
+  <main class="px-10 py-5">
+    <div class="flex justify-between">
+      <h1 class="text-3xl text-white">Lord of the Rings</h1>
+      <%= button_to "New Post", new_post_path, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
+    </div>
+    <%= yield %>
+  </main>
+</body>
 </html>
