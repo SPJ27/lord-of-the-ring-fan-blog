@@ -1,8 +1,14 @@
 <div class="flex flex-col gap-5 mt-5 px-10">
     <% @posts.each do |post| %>
-    <div class="bg-[#F3EAD8] p-4 w-2xl text-[#251D18]  shadow-2xl mx-auto rounded-sm">
-        <h1 class="text-3xl font-semibold"><%= post.title %></h1>
-        <p class="text-xs text-[#6c8460] mt-1">Posted on <%= post.created_at.strftime("%B %d, %Y") %></p>
+    
+    <a href=<%= post_path(post) %> class="bg-[#F3EAD8] p-4 w-2xl text-[#251D18] flex  shadow-2xl mx-auto rounded-sm">
+    <image src=<%= post.thumbnail %> class="h-30 mr-5">
+    <div class="my-auto">
+        <h1 class="text-3xl mb-3 font-semibold"><%= post.title %></h1>
+        <p class="text-neutral-400 text-xs"><%= post.content[0, 100] %>...</p>
+        <p class="text-xs text-[#6c8460] mt-3">Posted on <%= post.created_at.strftime("%B %d, %Y") %></p>
     </div>
+    
+    </a>
     <% end %>
 </div>

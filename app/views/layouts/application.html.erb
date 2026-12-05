@@ -31,12 +31,13 @@
 
   <main class="px-10 py-5">
     <div class="flex justify-between mb-10">
-      <h1 class="text-3xl text-white">Lord of the Rings</h1>
+      <a href="/" class="text-3xl text-white" >Lord of the Rings</a>
       
       <% if logged_in? %>
       <div class="flex items-center gap-2">
         <image src="<%= current_user.profile_picture %>" alt="Profile Image" class="inline-block w-8 h-8 rounded-full ml-1">
         <%= tag.span "#{current_user.display_name}", class: "text-white" %>
+        <%= link_to "+ New Post", new_post_path, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer" %>
         <%= button_to "Sign Out", "/logout", method: :delete, data: { turbo: false }, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer" %>
 
       </div>

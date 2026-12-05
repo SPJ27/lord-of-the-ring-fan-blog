@@ -1,0 +1,28 @@
+<div class="max-w-3xl mx-auto text-white ">
+    <%= form_with model: @post, class: "flex flex-col gap-5" do |form| %>
+    <% if @post.errors.any? %>
+      <div class="rounded bg-red-100 p-3 text-sm text-red-800">
+        <ul class="list-disc pl-5">
+          <% @post.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <div>
+      <%= form.label :title, class: "mb-1 block font-medium" %>
+      <%= form.text_field :title, class: "w-full rounded border text-black border-[#6c8460] bg-white/70 px-3 py-2" %>
+    </div>
+
+    <div>
+      <%= form.label :thumbnail, "Thumbnail URL", class: "mb-1 block font-medium" %>
+      <%= form.url_field :thumbnail, class: "w-full rounded border border-[#6c8460] text-black bg-white/70 px-3 py-2" %>
+    </div>
+
+    <div>
+      <%= form.label :content, class: "mb-1 block font-medium" %>
+      <%= form.text_area :content, rows: 8, class: "w-full rounded border text-black border-[#6c8460] bg-white/70 px-3 py-2" %>
+    </div>
+    <%= form.submit class: "text-black bg-[#FBC841] w-40 py-1.5 rounded-xs hover:bg-[#FBDF7A] mx-auto"%>
+    <% end %>
+</div>
