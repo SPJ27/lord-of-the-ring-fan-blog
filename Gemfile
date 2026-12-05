@@ -72,3 +72,7 @@ gem "omniauth", "~> 2.4"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 
 gem "tailwindcss-rails", "~> 4.7"
+
+gem "dotenv-rails", "~> 3.2"
+
+gem "slack-ruby-client", "~> 3.4"

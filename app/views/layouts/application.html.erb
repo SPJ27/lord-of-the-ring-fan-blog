@@ -30,7 +30,13 @@
   <main class="px-10 py-5">
     <div class="flex justify-between mb-10">
       <h1 class="text-3xl text-white">Lord of the Rings</h1>
-      <%= button_to "New Post", new_post_path, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
+      
+      <% if logged_in? %>
+        <%= "#{current_user.slack_id}" %>
+        <%= button_to "Sign Out", "/logout", method: :delete, data: { turbo: false }, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
+      <% else %>
+        <%= button_to "Sign In", "/auth/hack_club", method: :post, data: { turbo: false }, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
+      <% end %>
     </div>
     <%= yield %>
   </main>

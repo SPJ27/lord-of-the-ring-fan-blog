@@ -12,4 +12,8 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "posts#index"
   resources :posts, except: [ :index ]
+
+  delete "/logout", to: "sessions#destroy"
+  get  "/auth/:provider/callback", to: "omniauth_callbacks#create"
+  get  "/auth/failure",            to: "omniauth_callbacks#failure"
 end
