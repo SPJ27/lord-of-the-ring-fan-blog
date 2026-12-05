@@ -29,3 +29,9 @@ SLACK_USER_TOKEN
    bin/dev
    ```
 4. Open http://localhost:3000.
+
+## AI usage
+
+The AI was almost minimal, except for the part where I needed to understand how things in rails work
+
+This is a fan project, and is not affiliated with the original franchise in any way!
