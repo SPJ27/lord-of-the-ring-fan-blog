@@ -1,24 +1,31 @@
-# README
+# Lord of the Rings Fan Blog
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a fan blog for lord of the rings (lotr) fans, that tells discusses about the trilogy, character, and its world.
 
-Things you may want to cover:
+I built this in ruby on rails, something that I am using for the 2nd time, so my skills in it are not very good.
 
-* Ruby version
+## Stack
+ - Ruby on Rails
+ - Slack client 
 
-* System dependencies
+## Getting started
 
-* Configuration
+1. Clone the repo and install dependencies:
+   ```bash
+   git clone https://github.com/SPJ27/lord-of-the-ring-fan-blog
+   cd lotr
+   bundle install
+   ```
+2. Create a `.env` file with your Hack Club OAuth credentials:
 
-* Database creation
+HACKCLUB_CLIENT_ID=your_client_id
+HACKCLUB_CLIENT_SECRET=your_client_secret
 
-* Database initialization
+SLACK_USER_TOKEN
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+3. Set up the database and start the app:
+   ```bash
+   bin/rails db:prepare
+   bin/dev
+   ```
+4. Open http://localhost:3000.
