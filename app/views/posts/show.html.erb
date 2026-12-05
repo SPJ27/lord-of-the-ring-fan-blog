@@ -1,0 +1,8 @@
+<div class="bg-[#F3EAD8] px-8 py-5 w-3xl text-[#251D18]  shadow-2xl mx-auto rounded-sm">
+    <h1 class="text-5xl font-semibold"><%= @post.title %></h1>
+        <hr class="my-4 border-[#6c8460]">
+
+    <p class="text-[#44362e] mt-2"><%= @post.content %></p>
+    <hr class="my-4 border-[#6c8460]">
+    <p class="text-xs text-[#6c8460] mt-1">Posted on <%= @post.created_at.strftime("%B %d, %Y") %></p>
+</div>
