@@ -22,9 +22,11 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
+<%# <audio controls loop src="<%= asset_path('shire.mp3') %>" %>
+       <%# class="fixed bottom-4 right-4 z-50"></audio> %>
   <body class="min-h-screen">
-  <div class="fixed inset-0 -z-10 scale-110 bg-cover bg-center bg-no-repeat blur-xs"
+  
+  <div class="fixed inset-0 -z-10  scale-110 bg-cover bg-center bg-no-repeat blur-xs"
        style="background-image: url('<%= asset_path('bg.png') %>')"></div>
 
   <main class="px-10 py-5">
@@ -32,8 +34,12 @@
       <h1 class="text-3xl text-white">Lord of the Rings</h1>
       
       <% if logged_in? %>
-        <%= "#{current_user.slack_id}" %>
+      <div>
+        <image src="<%= current_user.profile_picture %>" alt="Profile Image" class="inline-block w-8 h-8 rounded-full ml-1">
+        <%= tag.span "#{current_user.display_name}", class: "text-white" %>
+      </div>
         <%= button_to "Sign Out", "/logout", method: :delete, data: { turbo: false }, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
+      
       <% else %>
         <%= button_to "Sign In", "/auth/hack_club", method: :post, data: { turbo: false }, class: "bg-white px-3 py-1 rounded-sm hover:bg-gray-100 cursor-pointer"%>
       <% end %>
