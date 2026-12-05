@@ -51,8 +51,9 @@ COPY . .
 # -j 1 disable parallel compilation to avoid a QEMU bug: https://github.com/rails/bootsnap/issues/495
 RUN bundle exec bootsnap precompile -j 1 app/ lib/
 
-# Precompiling assets for production without requiring secret RAILS_MASTER_KEY
-RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
+# Precompiling assets for production without requiring secret RAILS_MASTER_KEY.
+# Dummy values satisfy ENV.fetch calls in initializers at build time only; real values are provided at runtime.
+RUN SECRET_KEY_BASE_DUMMY=1 SLACK_USER_TOKEN=dummy HACKCLUB_CLIENT_ID=dummy HACKCLUB_CLIENT_SECRET=dummy ./bin/rails assets:precompile
 
 
 
